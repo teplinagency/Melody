@@ -154,6 +154,11 @@
         "type": "shopify://apps/microsoft-clarity/blocks/brandAgents_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": false,
         "settings": {}
+      },
+      "14334605278116313405": {
+        "type": "shopify://apps/eu-warranty-label/blocks/guarantee-cart-inline/01a00505-8ae8-70be-8b35-26c62d45a9db",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
