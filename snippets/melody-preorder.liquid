@@ -20,6 +20,19 @@
 .cart-drawer .drawer__close { color: #a3a9cc; }
 .cart-drawer .drawer__inner-empty .button { background: #5a6eff; color: #fff; border-radius: 27px; }
 .cart-drawer .drawer__inner-empty .button::before, .cart-drawer .drawer__inner-empty .button::after { display: none; }
+.melody-preorder__meta { margin: 0; font-size: 1.4rem; line-height: 1.5; color: #a3a9cc; text-align: center; }
+.melody-preorder__meta button { padding: 0; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; }
+.s-image-with-text .melody-preorder__meta { margin-top: 14px; text-align: left; }
+.melody-country { width: min(480px, calc(100vw - 32px)); padding: 32px; border: 1px solid #343a5c; border-radius: 28px; background: #12131f; color: #fff; box-sizing: border-box; }
+.melody-country::backdrop { background: rgba(5, 6, 14, 0.75); }
+.melody-country h2 { margin: 0 32px 8px 0; font-size: 2.6rem; line-height: 1.2; color: #fff; }
+.melody-country p { margin: 0 0 20px; font-size: 1.6rem; line-height: 1.5; color: #a3a9cc; }
+.melody-country label { display: block; margin-bottom: 8px; font-size: 1.4rem; color: #a3a9cc; }
+.melody-country select, .melody-country input[type="email"] { width: 100%; height: 54px; margin-bottom: 20px; padding: 0 20px; border: 1px solid #343a5c; border-radius: 27px; background: #1a1c2b; color: #fff; font: inherit; font-size: 1.6rem; box-sizing: border-box; }
+.melody-country select:focus-visible, .melody-country input:focus-visible, .melody-country button:focus-visible { outline: 2px solid #7d8cff; outline-offset: 2px; }
+.melody-country .melody-preorder__btn { width: 100%; }
+.melody-country__close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; background: none; color: #a3a9cc; font-size: 2.8rem; line-height: 1; cursor: pointer; }
+.melody-country [hidden] { display: none; }
 </style>
 <product-form class="melody-preorder{% if compact %} melody-preorder--compact{% endif %} product-form" data-section-id="{{ section_id }}">
 <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
@@ -27,5 +40,106 @@
 <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
 <button type="submit" name="add" class="melody-preorder__btn"><span>Pre-order{% unless compact %} for {{ variant.price | money_without_trailing_zeros }}{% endunless %}</span>{%- render 'loading-spinner' -%}</button>
 {%- endform -%}
+{%- unless compact -%}<p class="melody-preorder__meta">Excludes sales tax. <span data-melody-ship-label>Ships to the United States</span>. <button type="button" data-melody-country-open>Change country</button></p>{%- endunless -%}
 </product-form>
+{%- if compact -%}
+<dialog class="melody-country" id="MelodyCountry" aria-labelledby="MelodyCountryTitle">
+<button type="button" class="melody-country__close" data-close aria-label="Close">&times;</button>
+<h2 id="MelodyCountryTitle" data-title>Where should we ship?</h2>
+<p data-text>Pre-orders are open in the United States only.</p>
+<div data-pick>
+<label for="MelodyCountrySelect">Country</label>
+<select id="MelodyCountrySelect"></select>
+<button type="button" class="melody-preorder__btn" data-continue>Continue</button>
+</div>
+<div data-soon hidden>
+{%- form 'customer', id: 'MelodyCountryForm' -%}
+{%- if form.errors -%}<p role="alert">Please check your e-mail and try again.</p>{%- endif -%}
+<input type="hidden" name="contact[tags]" value="waitlist, coming-soon" data-tags>
+<label for="MelodyCountryEmail">Tell me when it is available</label>
+<input id="MelodyCountryEmail" type="email" name="contact[email]" placeholder="Your e-mail" autocomplete="email" required>
+<button type="submit" class="melody-preorder__btn">Notify me</button>
+{%- endform -%}
+</div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('MelodyCountry');
+  if (!d || !d.showModal || window.melodyCountryReady) return;
+  window.melodyCountryReady = true;
+  document.body.appendChild(d);
+  var codes = 'AL DZ AD AO AR AM AU AT AZ BS BH BD BB BE BZ BJ BO BA BW BR BN BG KH CM CA CL CN CO CR CI HR CY CZ DK DO EC EG SV EE ET FI FR GE DE GH GR GT HN HK HU IS IN ID IE IL IT JM JP JO KZ KE KW KG LV LB LI LT LU MO MY MV MT MU MX MD MC MN ME MA NP NL NZ NI NG MK NO OM PK PA PY PE PH PL PT QA RO RW SA SN RS SG SK SI ZA KR ES LK SE CH TW TZ TH TT TN TR UG UA AE GB UY UZ VE VN ZM'.split(' ');
+  var names = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
+  var nameOf = function (c) { return c === 'US' ? 'United States' : c === 'XX' ? 'Your country' : (names && names.of(c)) || c; };
+  var q = function (s) { return d.querySelector(s); };
+  var select = q('select');
+  var pending = null;
+  var country = null;
+  var list = codes.map(function (c) { return [c, nameOf(c)]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); });
+  [['US', 'United States']].concat(list, [['XX', 'Other country']]).forEach(function (o) { select.add(new Option(o[1], o[0])); });
+  try { country = sessionStorage.getItem('melodyCountry'); } catch (e) {}
+  function paint() {
+    var us = !country || country === 'US';
+    if (country && !select.querySelector('option[value="' + country + '"]')) select.add(new Option(nameOf(country), country));
+    select.value = country || 'US';
+    q('[data-title]').textContent = us ? 'Where should we ship?' : nameOf(country) + ' is coming soon';
+    q('[data-text]').textContent = us ? 'Pre-orders are open in the United States only.' : 'Pre-orders are open in the United States only for now. Leave your e-mail and we will let you know.';
+    q('[data-continue]').hidden = !us;
+    q('[data-soon]').hidden = us;
+    q('[data-tags]').value = 'waitlist, coming-soon, country-' + (country || 'US');
+    document.querySelectorAll('[data-melody-ship-label]').forEach(function (el) {
+      el.textContent = us ? 'Ships to the United States' : nameOf(country) + ' is coming soon';
+    });
+  }
+  function setCountry(c, save) {
+    country = c;
+    if (save) { try { sessionStorage.setItem('melodyCountry', c); } catch (e) {} }
+    paint();
+  }
+  function open() { paint(); if (!d.open) d.showModal(); }
+  select.addEventListener('change', function () { setCountry(select.value, true); });
+  q('[data-close]').addEventListener('click', function () { pending = null; d.close(); });
+  d.addEventListener('cancel', function () { pending = null; });
+  d.addEventListener('click', function (e) { if (e.target === d) { pending = null; d.close(); } });
+  q('[data-continue]').addEventListener('click', function () {
+    var p = pending;
+    pending = null;
+    setCountry('US', true);
+    d.close();
+    if (p) p.form.requestSubmit(p.button || undefined);
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-melody-country-open]')) { pending = null; open(); }
+  });
+  document.addEventListener('submit', function (e) {
+    var buy = String(e.target.getAttribute('id')).indexOf('MelodyPreorder-') === 0;
+    var pay = e.submitter && e.submitter.name === 'checkout';
+    if (!(buy || pay) || !country || country === 'US') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    pending = { form: e.target, button: e.submitter };
+    open();
+  }, true);
+  if (!country) {
+    fetch('/browsing_context_suggestions.json?country[enabled]=true&language[enabled]=true')
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        var c = r && r.detected_values && r.detected_values.country && r.detected_values.country.handle;
+        if (c && !country) setCountry(c, false);
+      })
+      .catch(function () {});
+  }
+  paint();
+  if (location.hash === '#MelodyCountryForm') {
+    open();
+    if (location.search.indexOf('customer_posted=true') > -1) {
+      q('[data-title]').textContent = 'You are on the list';
+      q('[data-text]').textContent = 'We will e-mail you when Melody is available in your country.';
+      q('[data-pick]').hidden = true;
+      q('[data-soon]').hidden = true;
+    }
+  }
+})();
+</script>
+{%- endif -%}
 {%- endif -%}
