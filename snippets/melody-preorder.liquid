@@ -76,7 +76,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 {%- unless compact -%}<p class="melody-batch">First release: 700 devices</p>{%- endunless -%}
 <div class="melody-preorder__row{% if show_details %} melody-preorder__row--pair{% endif %}">
 {%- form 'product', product, id: preorder_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-<input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
+<input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id"><input type="hidden" name="properties[Pre-order]" value="Ships by March 31, 2027">
 <button type="submit" name="add" class="melody-preorder__btn"><span>Pre-order{% unless compact %} Melody &ndash; {{ variant.price | money_without_trailing_zeros }}{% endunless %}</span>{%- render 'loading-spinner' -%}</button>
 {%- endform -%}
 {%- if show_details -%}<a class="melody-preorder__details" href="{{ product.url }}">See details</a>{%- endif -%}
