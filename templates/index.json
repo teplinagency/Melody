@@ -112,7 +112,7 @@
         "card_gCPtbQ": {
           "type": "card",
           "settings": {
-            "title": "VR ready",
+"title": "VR ready",
             "text": "Seamless VR sync with Apple Vision Pro, Meta Quest, PlayStation VR and other leading headsets."
           }
         }
@@ -302,14 +302,14 @@
       "type": "s-newsletter",
       "name": "S-Newsletter",
       "settings": {
-        "eyebrow_text": "RESERVE YOURS",
+"eyebrow_text": "STAY IN THE LOOP",
         "heading": "Be first to feel what's next.",
         "email_placeholder": "Your e-mail",
-        "button_label": "Join Waitlist",
+"button_label": "Get updates",
         "success_message": "Thanks for joining the list.",
-        "note_text": "Looking for more information?",
-        "note_link_label": "Check the forum",
-        "note_link_url": "https://forum.sexlikereal.com/d/9184-slr-melody-sex-toy-update-thread-factory-sample-release",
+        "note_text": "",
+        "note_link_label": "",
+        "note_link_url": "",
         "padding-top": 0,
         "padding-bottom": 0,
         "padding-top-mobile": 0,
