@@ -42,7 +42,7 @@
 .melody-preorder__ship[hidden] { display: none; }
 .s-image-with-text .melody-preorder__row--pair { justify-content: flex-start; }
 .s-image-with-text .melody-preorder__ship { margin-top: 14px; text-align: left; }
-.cart-drawer__footer::after { content: 'Limited release \00b7  Free US shipping'; display: block; margin-bottom: 16px; font-size: 1.4rem; color: #a3a9cc; }
+.cart-drawer__footer::after { content: 'Limited availability \00b7  Free US shipping'; display: block; margin-bottom: 16px; font-size: 1.4rem; color: #a3a9cc; }
 .melody-batch { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 16px; border: 1px solid rgba(142, 155, 255, 0.35); border-radius: 20px; background: rgba(142, 155, 255, 0.08); color: #c9d0ff; font-size: 1.3rem; line-height: 1.4; letter-spacing: 0.04em; }
 .melody-batch::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #5ff0d0; box-shadow: 0 0 8px #5ff0d0; animation: melody-batch 2.4s ease-in-out infinite; }
 @keyframes melody-batch { 50% { opacity: 0.35; } }
@@ -73,7 +73,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 <product-form class="melody-preorder{% if compact %} melody-preorder--compact{% endif %} product-form" data-section-id="{{ section_id }}">
 <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
 {%- assign show_details = false -%}{%- unless compact or template.name == 'product' -%}{%- assign show_details = true -%}{%- endunless -%}
-{%- unless compact -%}<p class="melody-batch">Limited release &middot; Made in small numbers</p>{%- endunless -%}
+{%- unless compact -%}<p class="melody-batch">Limited availability</p>{%- endunless -%}
 <div class="melody-preorder__row{% if show_details %} melody-preorder__row--pair{% endif %}">
 {%- form 'product', product, id: preorder_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
 <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
@@ -86,7 +86,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 </product-form>
 {%- if compact -%}
 <div class="melody-sticky" data-melody-sticky>
-<p>{{ product.title }} {{ variant.price | money_without_trailing_zeros }}<br><span>Limited release</span></p>
+<p>{{ product.title }} {{ variant.price | money_without_trailing_zeros }}<br><span>Limited availability</span></p>
 <button type="submit" form="{{ preorder_form_id }}" class="melody-preorder__btn"><span>Pre-order</span></button>
 </div>
 <dialog class="melody-country" id="MelodyCountry" aria-labelledby="MelodyCountryTitle">
