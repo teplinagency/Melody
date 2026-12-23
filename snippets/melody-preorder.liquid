@@ -50,7 +50,7 @@
 .s-image-with-text .melody-batch { margin-bottom: 18px; }
 .melody-buy .melody-batch { align-self: flex-start; width: fit-content; color: #c9d0ff; font-size: 1.3rem; line-height: 1.4; }
 .melody-sticky p span { font-size: 1.3rem; color: #c9d0ff; }
-.melody-sticky { display: none; }
+.melody-sticky { display: none; } #cart-icon-bubble:not(:has(.cart-count-bubble)) { display: none; }
 @media screen and (max-width: 989px) {
 .s-image-with-text .melody-preorder__row--pair { justify-content: center; }
 .s-image-with-text .melody-preorder__ship, .s-image-with-text .melody-preorder__meta { text-align: center; }
@@ -82,7 +82,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 {%- if show_details -%}<a class="melody-preorder__details" href="{{ product.url }}">See details</a>{%- endif -%}
 </div>
 {%- if show_details -%}<p class="melody-preorder__ship" data-melody-ship>Free US shipping for a limited time</p>{%- endif -%}
-{%- unless compact -%}<p class="melody-preorder__meta" data-melody-meta hidden><span data-melody-ship-label></span>. <button type="button" data-melody-country-open>Change country</button></p>{%- endunless -%}
+{%- unless compact -%}<p class="melody-preorder__meta" data-melody-meta hidden><span data-melody-ship-label></span>. <button type="button" data-melody-country-open>Be the first to know</button></p>{%- endunless -%}
 </product-form>
 {%- if compact -%}
 <div class="melody-sticky" data-melody-sticky>
@@ -104,7 +104,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 <input type="hidden" name="contact[tags]" value="waitlist, coming-soon" data-tags>
 <label for="MelodyCountryEmail">Tell me when it is available</label>
 <input id="MelodyCountryEmail" type="email" name="contact[email]" placeholder="Your e-mail" autocomplete="email" required>
-<button type="submit" class="melody-preorder__btn">Notify me</button>
+<button type="submit" class="melody-preorder__btn">Join the list</button>
 {%- endform -%}
 </div>
 </dialog>
@@ -145,12 +145,12 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
     if (country && !select.querySelector('option[value="' + country + '"]')) select.add(new Option(nameOf(country), country));
     select.value = country || 'US';
     q('[data-title]').textContent = us ? 'Where should we ship?' : nameOf(country) + ' is coming soon';
-    q('[data-text]').textContent = us ? 'Pre-orders are open in the United States only.' : 'Pre-orders are open in the United States only for now. Leave your e-mail and we will let you know.';
+    q('[data-text]').textContent = us ? 'Pre-orders are open in the United States only.' : 'Melody is US only for now. Join the list and be the first to know when it lands in your country.';
     q('[data-continue]').hidden = !us;
     q('[data-soon]').hidden = us;
     q('[data-tags]').value = 'waitlist, coming-soon, country-' + (country || 'US');
     document.querySelectorAll('[data-melody-ship-label]').forEach(function (el) {
-      el.textContent = us ? '' : nameOf(country) + ' is coming soon';
+      el.textContent = us ? '' : 'US only. ' + nameOf(country) + ' is coming soon';
     });
     document.querySelectorAll('[data-melody-meta]').forEach(function (el) { el.hidden = us; });
     document.querySelectorAll('[data-melody-ship]').forEach(function (el) { el.hidden = !us; });
