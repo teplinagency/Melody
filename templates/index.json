@@ -82,7 +82,7 @@
         "padding-top": 0,
         "padding-bottom": 100,
         "padding-top-mobile": 0,
-        "padding-bottom-mobile": 120
+        "padding-bottom-mobile": 60
       }
     },
     "s_feature_cards_MV3kqJ": {
@@ -187,7 +187,7 @@
         "image": "shopify://shop_images/Rectangle_16.png",
         "padding-top": 110,
         "padding-bottom": 0,
-        "padding-top-mobile": 110,
+        "padding-top-mobile": 70,
         "padding-bottom-mobile": 0
       }
     },
@@ -239,7 +239,7 @@
         "heading": "",
         "padding-top": 130,
         "padding-bottom": 0,
-        "padding-top-mobile": 100,
+        "padding-top-mobile": 50,
         "padding-bottom-mobile": 0
       }
     },
@@ -272,8 +272,8 @@
         "badge_glow_size": 84,
         "padding-top": 120,
         "padding-bottom": 90,
-        "padding-top-mobile": 100,
-        "padding-bottom-mobile": 90
+        "padding-top-mobile": 70,
+        "padding-bottom-mobile": 60
       }
     },
     "s_app_download_ikXMzN": {
@@ -294,8 +294,8 @@
         "gradient_z_index": 0,
         "padding-top": 90,
         "padding-bottom": 120,
-        "padding-top-mobile": 60,
-        "padding-bottom-mobile": 120
+        "padding-top-mobile": 50,
+        "padding-bottom-mobile": 70
       }
     },
     "s_newsletter_g0J4mP": {
