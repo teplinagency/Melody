@@ -105,7 +105,7 @@
             <input type="hidden" name="id" value="{{ hero_product.selected_or_first_available_variant.id }}" disabled class="product-variant-id">
           {%- endform -%}
         </product-form>
-
+{%- capture preorder_cta -%}{%- render 'melody-preorder', section_id: section.id -%}{%- endcapture -%}{%- if preorder_cta != blank -%}{{ preorder_cta }}{%- else -%}
         {% comment %} Самостоятельная изолированная форма Waitlist (работает напрямую с базой клиентов) {% endcomment %}
         <div class="hero-waitlist-wrapper" style="margin-top: 24px; width: 100%; max-width: 540px; text-align: left; display: inline-block;">
           {% form 'customer', id: 'HeroWaitlistForm' %}
@@ -140,7 +140,7 @@
             {% endif %}
           {% endform %}
         </div>
-
+{%- endif -%}
       {%- else -%}
         <a
           class="btn btn--primary s-hero-banner__cta"
