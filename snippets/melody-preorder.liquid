@@ -40,8 +40,6 @@
 .melody-preorder__details:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .melody-preorder__ship { margin: 0; font-size: 1.5rem; line-height: 1.5; color: #a3a9cc; text-align: center; }
 .melody-preorder__ship[hidden] { display: none; }
-.s-hero-banner__inner .s-hero-banner__media { order: 5; margin-top: 0; }
-.s-hero-banner__inner .melody-preorder { margin-top: 0; }
 .s-image-with-text .melody-preorder__row--pair { justify-content: flex-start; }
 .s-image-with-text .melody-preorder__ship { margin-top: 14px; text-align: left; }
 .cart-drawer__footer::after { content: 'Free US shipping for a limited time'; display: block; margin-bottom: 16px; font-size: 1.4rem; color: #a3a9cc; }
@@ -57,7 +55,6 @@
 [id$='s_available_on_bAB63F'] .s-available-on__link, [id$='s_available_on_bAB63F'] .s-available-on__icon { display: none; }
 }
 @media screen and (max-width: 749px) {
-.s-hero-banner__inner { padding-top: 48px; gap: 22px; }
 .melody-sticky { position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid #1f2233; background: rgba(11, 13, 22, 0.96); transform: translateY(110%); visibility: hidden; transition: transform 0.25s, visibility 0.25s; }
 .melody-sticky.is-shown { transform: none; visibility: visible; }
 .melody-sticky p { margin: 0; font-size: 1.6rem; line-height: 1.3; color: #fff; }
@@ -119,7 +116,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
       var seen = new Set();
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) { seen.add(en.target); } else { seen.delete(en.target); } });
-        bar.classList.toggle('is-shown', seen.size === 0);
+        bar.classList.toggle('is-shown', seen.size === 0 && main[0].getBoundingClientRect().top < 0);
       });
       main.forEach(function (el) { io.observe(el); });
     };
