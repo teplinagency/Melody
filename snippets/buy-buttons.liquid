@@ -10,6 +10,64 @@
   Usage:
   {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true %}
 {% endcomment %}
+<style>product-info, product-info.gradient, product-info .gradient { --color-foreground: 255, 255, 255; } product-info .global-media-settings { border: 0; } product-info .share-button__button { color: #a3a9cc; }</style>
+{%- capture preorder_cta -%}{%- if product == settings.pre_order_product -%}{%- render 'melody-preorder', section_id: 'product-page' -%}{%- endif -%}{%- endcapture -%}
+{%- if product == settings.pre_order_product -%}
+<style>
+product-info .product__media-item { background: radial-gradient(circle at 50% 42%, #2b3360 0%, #151829 60%, #10121d 100%); border-radius: 32px; overflow: hidden; }
+product-info .product__media-item .product-media-container { margin: 28px auto; }
+@media (min-width: 750px) { main .page-width { padding-left: 50px !important; padding-right: 50px !important; } }
+@media (min-width: 750px) { product-info .product .product__media-wrapper { width: 54% !important; max-width: 54% !important; } }
+@media (min-width: 750px) { product-info .product .product__info-wrapper { width: 46% !important; max-width: 46% !important; padding-left: 56px !important; } }
+product-info .product__media-icon { display: none; }
+product-info .product-form__quantity, product-info .price .price__badge-sold-out { display: none; }
+product-info .melody-preorder { align-items: stretch; margin-top: 28px; }
+product-info .melody-preorder__btn { width: 100%; }
+.melody-buy { margin-top: 20px; color: #fff; }
+.melody-buy p { margin: 0; color: #c3c8e6; font-size: 1.6rem; line-height: 1.5; }
+.melody-buy__points { margin: 24px 0 28px; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 1.5rem; }
+.melody-buy__points li { position: relative; padding-left: 26px; }
+.melody-buy__points li::before { content: ''; position: absolute; left: 4px; top: 0.35em; width: 6px; height: 11px; border: solid #7d8cff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.melody-buy details { border-top: 1px solid #262a40; }
+.melody-buy details:last-child { border-bottom: 1px solid #262a40; }
+.melody-buy summary { position: relative; padding: 18px 32px 18px 0; font-size: 1.6rem; cursor: pointer; list-style: none; }
+.melody-buy summary::-webkit-details-marker { display: none; }
+.melody-buy summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: #a3a9cc; font-size: 2.2rem; }
+.melody-buy details[open] summary::after { content: '\2212'; }
+.melody-buy__body { padding: 0 0 20px; }
+.melody-buy__body p + p { margin-top: 10px; }
+.melody-buy__body a { color: #fff; text-decoration: underline; }
+.melody-buy dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 1.5rem; }
+.melody-buy dt { color: #a3a9cc; }
+.melody-buy dd { margin: 0; text-align: right; }
+.product__tax { display: none; }.melody-waitlist { margin-top: 28px; }
+.melody-waitlist__row { display: flex; flex-wrap: wrap; gap: 12px; }
+.melody-waitlist__row input { flex: 1 1 200px; min-width: 0; height: 54px; padding: 0 24px; border: 1px solid #343a5c; border-radius: 27px; background: #161824; color: #fff; font: inherit; font-size: 1.6rem; }
+.melody-waitlist__row input::placeholder { color: #a3a9cc; }
+.melody-waitlist__row input:focus-visible { outline: 2px solid #7d8cff; outline-offset: 2px; box-shadow: none; }
+.melody-waitlist__row button { flex: 1 0 auto; height: 54px; padding: 0 32px; border: 0; border-radius: 27px; background: #5a6eff; color: #fff; font: inherit; font-size: 1.7rem; font-weight: 600; cursor: pointer; box-shadow: 0 0 20px rgba(90, 110, 255, 0.4); }
+</style>
+<div class="melody-buy" {{ block.shopify_attributes }}>
+<p>The AI-controlled interactive toy that matches every scene on your screen, from 2D to VR.</p>
+{%- if preorder_cta != blank -%}
+{{ preorder_cta }}
+{%- else -%}
+{%- form 'customer', id: 'ProductWaitlistForm', class: 'melody-waitlist' -%}
+{%- if form.posted_successfully? -%}
+<p role="status">Thank you! You have been added to our waitlist.</p>
+{%- else -%}
+{{ form.errors | default_errors }}
+<input type="hidden" name="contact[tags]" value="waitlist, product-page">
+<div class="melody-waitlist__row"><input type="email" name="contact[email]" aria-label="Your e-mail" placeholder="Your e-mail" autocomplete="email" required><button type="submit">Join Waitlist</button></div>
+{%- endif -%}
+{%- endform -%}
+{%- endif -%}
+<ul class="melody-buy__points" role="list"><li>Ships by 31 March 2027</li><li>Free US shipping</li><li>Comes with 50,000+ videos*</li></ul>
+<details open><summary>Specs</summary><div class="melody-buy__body"><dl><dt>Motor</dt><dd>Brushless</dd><dt>Speed</dt><dd>1&ndash;150 cycles per minute</dd><dt>Motion range</dt><dd>4.7 in / 12 cm</dd><dt>Weight</dt><dd>Under 2.2 lb / 1 kg</dd></dl></div></details>
+<details><summary>Works with</summary><div class="melody-buy__body"><p>Headsets: Apple Vision Pro, Meta Quest 3 and 3S, PlayStation VR2, Valve Index, HTC Vive Pro 2 and Focus, Pico 4.</p><p>Phones, tablets and computers: iPhone, iPad, Mac, Samsung Galaxy, Google Pixel and other modern Android phones.</p><p>Big screens: AirPlay, Chromecast and smart TV browsers.</p></div></details>
+<details><summary>Shipping and returns</summary><div class="melody-buy__body"><p>Free shipping, US addresses only. Ships by 31 March 2027.</p><p>We can't ship to Alabama, Minnesota, Mississippi or Washington, DC yet.</p><p><a href="/policies/refund-policy">Read the refund policy</a></p></div></details>
+</div>
+{%- else -%}
 <div {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
@@ -149,3 +207,4 @@
     <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 </div>
+{%- endif -%}
