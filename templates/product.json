@@ -83,7 +83,7 @@
         "padding_bottom": 12
       }
     },
-"melody_features": {"type": "s-feature-cards", "blocks": {"card_1": {"type": "card", "settings": {"title": "Brushless Motor", "text": "A next-gen motor delivers ultra-smooth, precise, whisper-quiet strokes."}}, "card_2": {"type": "card", "settings": {"title": "AI scripts", "text": "AI-generated scripts sync every stroke to what's happening on your screen."}}, "card_3": {"type": "card", "settings": {"title": "Interactive Experience", "text": "Feel real-time interactive haptics that react instantly to motion, audio and on-screen action."}}, "card_4": {"type": "card", "settings": {"title": "VR ready", "text": "Seamless VR sync with Apple Vision Pro, Meta Quest, PlayStation VR and other leading headsets."}}}, "block_order": ["card_1", "card_2", "card_3", "card_4"], "settings": {"padding-top": 60, "padding-bottom": 90, "padding-top-mobile": 40, "padding-bottom-mobile": 50}},
+"melody_features": {"type": "s-feature-cards", "blocks": {"card_1": {"type": "card", "settings": {"title": "Brushless motor", "text": "Smooth motion and quiet operation."}}, "card_2": {"type": "card", "settings": {"title": "1,000 steps", "text": "Adjust the pace to your preference."}}, "card_3": {"type": "card", "settings": {"title": "4.7 in / 12 cm of motion", "text": "Set the range that works for you."}}, "card_4": {"type": "card", "settings": {"title": "AI scripts", "text": "No script for your video? Our AI service generates one for 2D and VR. Sold separately."}}}, "block_order": ["card_1", "card_2", "card_3", "card_4"], "settings": {"padding-top": 60, "padding-bottom": 90, "padding-top-mobile": 40, "padding-bottom-mobile": 50}},
     "related-products": {
       "type": "related-products",
       "settings": {

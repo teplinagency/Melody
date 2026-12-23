@@ -42,7 +42,7 @@
 .melody-preorder__ship[hidden] { display: none; }
 .s-image-with-text .melody-preorder__row--pair { justify-content: flex-start; }
 .s-image-with-text .melody-preorder__ship { margin-top: 14px; text-align: left; }
-.cart-drawer__footer::after { content: 'Limited availability \00b7  Free US shipping'; display: block; margin-bottom: 16px; font-size: 1.4rem; color: #a3a9cc; }
+.cart-drawer__footer::after { content: 'First release: 700 devices \00b7  Free US shipping'; display: block; margin-bottom: 16px; font-size: 1.4rem; color: #a3a9cc; }
 .melody-batch { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 7px 16px; border: 1px solid rgba(142, 155, 255, 0.35); border-radius: 20px; background: rgba(142, 155, 255, 0.08); color: #c9d0ff; font-size: 1.3rem; line-height: 1.4; letter-spacing: 0.04em; }
 .melody-batch::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #5ff0d0; box-shadow: 0 0 8px #5ff0d0; animation: melody-batch 2.4s ease-in-out infinite; }
 @keyframes melody-batch { 50% { opacity: 0.35; } }
@@ -50,7 +50,7 @@
 .s-image-with-text .melody-batch { margin-bottom: 18px; }
 .melody-buy .melody-batch { align-self: flex-start; width: fit-content; color: #c9d0ff; font-size: 1.3rem; line-height: 1.4; }
 .melody-sticky p span { font-size: 1.3rem; color: #c9d0ff; }
-.melody-sticky { display: none; } #shop-hcaptcha-badge-container { display: none !important; } #cart-icon-bubble:not(:has(.cart-count-bubble)) { display: none; }
+.melody-sticky { display: none; } .s-hero-banner__eyebrow { max-width: 640px; margin-left: auto !important; margin-right: auto !important; padding: 0 16px; line-height: 1.5 !important; text-transform: none !important; } #shop-hcaptcha-badge-container { display: none !important; } #cart-icon-bubble:not(:has(.cart-count-bubble)) { display: none; }
 @media screen and (max-width: 989px) {
 .s-image-with-text .melody-preorder__row--pair { justify-content: center; }
 .s-image-with-text .melody-preorder__ship, .s-image-with-text .melody-preorder__meta { text-align: center; }
@@ -73,11 +73,11 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 <product-form class="melody-preorder{% if compact %} melody-preorder--compact{% endif %} product-form" data-section-id="{{ section_id }}">
 <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
 {%- assign show_details = false -%}{%- unless compact or template.name == 'product' -%}{%- assign show_details = true -%}{%- endunless -%}
-{%- unless compact -%}<p class="melody-batch">Limited availability</p>{%- endunless -%}
+{%- unless compact -%}<p class="melody-batch">First release: 700 devices</p>{%- endunless -%}
 <div class="melody-preorder__row{% if show_details %} melody-preorder__row--pair{% endif %}">
 {%- form 'product', product, id: preorder_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
 <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
-<button type="submit" name="add" class="melody-preorder__btn"><span>Pre-order{% unless compact %} for {{ variant.price | money_without_trailing_zeros }}{% endunless %}</span>{%- render 'loading-spinner' -%}</button>
+<button type="submit" name="add" class="melody-preorder__btn"><span>Pre-order{% unless compact %} Melody &ndash; {{ variant.price | money_without_trailing_zeros }}{% endunless %}</span>{%- render 'loading-spinner' -%}</button>
 {%- endform -%}
 {%- if show_details -%}<a class="melody-preorder__details" href="{{ product.url }}">See details</a>{%- endif -%}
 </div>
@@ -86,7 +86,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 </product-form>
 {%- if compact -%}
 <div class="melody-sticky" data-melody-sticky>
-<p>{{ product.title }} {{ variant.price | money_without_trailing_zeros }}<br><span>Limited availability</span></p>
+<p>{{ product.title }} {{ variant.price | money_without_trailing_zeros }}<br><span>First release: 700 devices</span></p>
 <button type="submit" form="{{ preorder_form_id }}" class="melody-preorder__btn"><span>Pre-order</span></button>
 </div>
 <dialog class="melody-country" id="MelodyCountry" aria-labelledby="MelodyCountryTitle">
