@@ -1,0 +1,31 @@
+{%- comment -%} Pre-order button. In stock: shows the button. Out of stock: renders nothing and the section shows the waitlist. Themes with PREORDER DRAFT in the name always show the button, for design review. {%- endcomment -%}
+{%- assign product = settings.pre_order_product -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign show_button = false -%}
+{%- if variant.available -%}{%- assign show_button = true -%}{%- endif -%}
+{%- if variant != blank and theme.name contains 'PREORDER DRAFT' -%}{%- assign show_button = true -%}{%- endif -%}
+{%- if show_button -%}
+{%- assign preorder_form_id = 'MelodyPreorder-' | append: section_id -%}
+<style>
+.melody-preorder { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 24px; }
+.melody-preorder--compact { margin-top: 0; }
+.melody-preorder__btn { display: inline-flex; align-items: center; justify-content: center; position: relative; min-height: 54px; padding: 0 36px; border: 0; border-radius: 27px; background: #5a6eff; color: #fff; font: inherit; font-size: 1.7rem; font-weight: 600; white-space: nowrap; cursor: pointer; box-shadow: 0 0 20px rgba(90, 110, 255, 0.4); transition: transform 0.2s, box-shadow 0.2s; }
+.melody-preorder__btn:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(90, 110, 255, 0.6); }
+.melody-preorder__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.melody-preorder--compact .melody-preorder__btn { min-height: 42px; padding: 0 22px; font-size: 1.5rem; }
+.melody-preorder__btn.loading > span { opacity: 0; }
+.s-image-with-text .melody-preorder { display: block; margin-bottom: 32px; }
+.product__tax, .tax-note { display: none; }
+.cart-drawer .totals { margin-bottom: 20px; }
+.cart-drawer .drawer__close { color: #a3a9cc; }
+.cart-drawer .drawer__inner-empty .button { background: #5a6eff; color: #fff; border-radius: 27px; }
+.cart-drawer .drawer__inner-empty .button::before, .cart-drawer .drawer__inner-empty .button::after { display: none; }
+</style>
+<product-form class="melody-preorder{% if compact %} melody-preorder--compact{% endif %} product-form" data-section-id="{{ section_id }}">
+<div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+{%- form 'product', product, id: preorder_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+<input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
+<button type="submit" name="add" class="melody-preorder__btn"><span>Pre-order{% unless compact %} for {{ variant.price | money_without_trailing_zeros }}{% endunless %}</span>{%- render 'loading-spinner' -%}</button>
+{%- endform -%}
+</product-form>
+{%- endif -%}
