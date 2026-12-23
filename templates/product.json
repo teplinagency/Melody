@@ -82,6 +82,7 @@
         "padding_bottom": 12
       }
     },
+"melody_features": {"type": "s-feature-cards", "blocks": {"card_1": {"type": "card", "settings": {"title": "Brushless Motor", "text": "A next-gen motor delivers ultra-smooth, precise, whisper-quiet strokes."}}, "card_2": {"type": "card", "settings": {"title": "AI scripts", "text": "AI-generated scripts sync every stroke to what's happening on your screen."}}, "card_3": {"type": "card", "settings": {"title": "Interactive Experience", "text": "Feel real-time interactive haptics that react instantly to motion, audio and on-screen action."}}, "card_4": {"type": "card", "settings": {"title": "VR ready", "text": "Seamless VR sync with Apple Vision Pro, Meta Quest, PlayStation VR and other leading headsets."}}}, "block_order": ["card_1", "card_2", "card_3", "card_4"], "settings": {"padding-top": 60, "padding-bottom": 90, "padding-top-mobile": 40, "padding-bottom-mobile": 50}},
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -103,6 +104,7 @@
   },
   "order": [
     "main",
+"melody_features",
     "related-products"
   ]
 }
