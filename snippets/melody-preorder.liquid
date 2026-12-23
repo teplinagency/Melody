@@ -32,7 +32,7 @@
 .melody-country select:focus-visible, .melody-country input:focus-visible, .melody-country button:focus-visible { outline: 2px solid #7d8cff; outline-offset: 2px; }
 .melody-country .melody-preorder__btn { width: 100%; }
 .melody-country__close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; background: none; color: #a3a9cc; font-size: 2.8rem; line-height: 1; cursor: pointer; }
-.melody-country [hidden] { display: none; }
+.melody-country [hidden], .melody-preorder__meta[hidden] { display: none; }
 </style>
 <product-form class="melody-preorder{% if compact %} melody-preorder--compact{% endif %} product-form" data-section-id="{{ section_id }}">
 <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
@@ -40,7 +40,7 @@
 <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
 <button type="submit" name="add" class="melody-preorder__btn"><span>Pre-order{% unless compact %} for {{ variant.price | money_without_trailing_zeros }}{% endunless %}</span>{%- render 'loading-spinner' -%}</button>
 {%- endform -%}
-{%- unless compact -%}<p class="melody-preorder__meta">Excludes sales tax. <span data-melody-ship-label>Ships to the United States</span>. <button type="button" data-melody-country-open>Change country</button></p>{%- endunless -%}
+{%- unless compact -%}<p class="melody-preorder__meta" data-melody-meta hidden><span data-melody-ship-label></span>. <button type="button" data-melody-country-open>Change country</button></p>{%- endunless -%}
 </product-form>
 {%- if compact -%}
 <dialog class="melody-country" id="MelodyCountry" aria-labelledby="MelodyCountryTitle">
@@ -88,8 +88,9 @@
     q('[data-soon]').hidden = us;
     q('[data-tags]').value = 'waitlist, coming-soon, country-' + (country || 'US');
     document.querySelectorAll('[data-melody-ship-label]').forEach(function (el) {
-      el.textContent = us ? 'Ships to the United States' : nameOf(country) + ' is coming soon';
+      el.textContent = us ? '' : nameOf(country) + ' is coming soon';
     });
+    document.querySelectorAll('[data-melody-meta]').forEach(function (el) { el.hidden = us; });
   }
   function setCountry(c, save) {
     country = c;
