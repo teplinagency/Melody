@@ -139,7 +139,7 @@
             "icon": "headset",
             "title": "Headsets",
             "link_label": "Check your device",
-            "items": "<ul><li>Apple Vision Pro</li><li>Meta Quest 3 / Meta Quest 3S</li><li>Samsung Galaxy XR</li><li>PlayStation VR2</li><li>Valve Index</li><li>HTC Vive Pro 2 / Vive Focus</li><li>Pico 4 / Pico 4 Ultra</li></ul>"
+            "items": "<ul><li>Meta Quest</li><li>Apple Vision Pro</li><li>Samsung Galaxy XR</li><li>Pico</li></ul>"
           }
         },
         "platform_4C4zDL": {
@@ -148,7 +148,7 @@
             "icon": "devices",
             "title": "Smartphones and tablets",
             "link_label": "Check your device",
-            "items": "<ul><li>iPhone (latest iOS)</li><li>iPad</li><li>Mac (Safari / Chrome)</li><li>Samsung Galaxy phones</li><li>Google Pixel phones</li><li>Other modern Android phones</li></ul>"
+            "items": "<ul><li>iPhone</li><li>iPad</li><li>Android</li></ul>"
           }
         },
         "platform_wF9mmn": {
@@ -157,7 +157,7 @@
             "icon": "screen",
             "title": "Big screen",
             "link_label": "Check your device",
-            "items": "<ul><li>Apple AirPlay (Apple TV & compatible TVs)</li><li>Google Chromecast / Chromecast built-in TVs</li><li>Native browser on Smart TVs & desktop monitors</li></ul>"
+            "items": "<ul><li>Mac</li><li>AirPlay</li><li>Chromecast</li><li>Smart TV</li></ul>"
           }
         }
       },
