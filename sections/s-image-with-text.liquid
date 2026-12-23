@@ -98,7 +98,7 @@
         {% endif %}
         {%- endif -%}
         {% endcomment %}
-
+{%- capture preorder_cta -%}{%- render 'melody-preorder', section_id: section.id -%}{%- endcapture -%}{%- if preorder_cta != blank -%}{{ preorder_cta }}{%- else -%}
         {% comment %} Новая форма Waitlist в стиле Melody для середины страницы {% endcomment %}
         <div class="body-waitlist-wrapper" style="margin-top: 24px; width: 100%; max-width: 540px; text-align: left; display: inline-block;">
           {% form 'customer', id: 'BodyWaitlistForm' %}
@@ -133,7 +133,7 @@
             {% endif %}
           {% endform %}
         </div>
-
+{%- endif -%}
       </div>
     </div>
   </div>
