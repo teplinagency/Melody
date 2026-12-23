@@ -296,7 +296,7 @@
           {% endif %}
         {% endif %}
         {% endcomment %}
-
+{%- if section.settings.show_pre_order_product_btn -%}{%- render 'melody-preorder', section_id: section.id, compact: true -%}{%- endif -%}
         <div class="desktop-localization-wrapper">
           {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
             <localization-form class="small-hide medium-hide" data-prevent-hide>
@@ -362,9 +362,8 @@
           {%- endcase -%}
         {%- endfor -%}
 
-        {% comment %} ВРЕМЕННО СКРЫВАЕМ ИКОНКУ КОРЗИНЫ В ШАПКЕ САЙТА ДЛЯ КОМПЛАЕНСА {% endcomment %}
-        {% comment %}
-        {% if section.settings.hide_header_cart == false %}
+{% comment %} Cart icon shows only while pre-orders are open (product in stock) or in the PREORDER DRAFT theme {% endcomment %}
+{% if section.settings.hide_header_cart == false and settings.pre_order_product.available or theme.name contains 'PREORDER DRAFT' %}
           <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
               <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
             <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
@@ -378,7 +377,6 @@
             {%- endif -%}
           </a>
         {% endif %}
-        {% endcomment %}
         
       </div>
     {% endif %}
