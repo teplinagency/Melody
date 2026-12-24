@@ -105,7 +105,7 @@
         "card_qgP9Lz": {
           "type": "card",
           "settings": {
-            "title": "4.7 in / 12 cm of motion",
+            "title": "Up to 4.7 in / 12 cm of motion",
             "text": "Set the range that works for you."
           }
         },
@@ -113,7 +113,7 @@
           "type": "card",
           "settings": {
 "title": "AI scripts",
-            "text": "No script for your video? Our AI service generates one for 2D and VR. Sold separately."
+            "text": "Have a video without a script? Generate one with our AI scripting service for 2D and VR videos, then play it with Melody. A separate paid service."
           }
         }
       },
@@ -138,7 +138,7 @@
           "settings": {
             "icon": "headset",
             "title": "Headsets",
-            "link_label": "Check your device",
+            "link_label": "Check your setup",
             "items": "<ul><li>Meta Quest</li><li>Apple Vision Pro</li><li>Samsung Galaxy XR</li><li>Pico</li></ul>"
           }
         },
@@ -147,7 +147,7 @@
           "settings": {
             "icon": "devices",
             "title": "Smartphones and tablets",
-            "link_label": "Check your device",
+            "link_label": "Check your setup",
             "items": "<ul><li>iPhone</li><li>iPad</li><li>Android</li></ul>"
           }
         },
@@ -156,7 +156,7 @@
           "settings": {
             "icon": "screen",
             "title": "Big screen",
-            "link_label": "Check your device",
+            "link_label": "Check your setup",
             "items": "<ul><li>Mac</li><li>AirPlay</li><li>Chromecast</li><li>Smart TV</li></ul>"
           }
         }
@@ -179,7 +179,7 @@
       "type": "s-image-with-text",
       "name": "S-Image With Text",
       "settings": {
-        "eyebrow_text": "THE FIRST AI HAPTIC CONTROLLER",
+        "eyebrow_text": "",
         "heading": "<p>Quiet by design.<br/>Precise in motion.</p>",
         "text": "Melody's brushless motor delivers smooth, controlled movement across an adjustable range. Fine-tune the speed and motion to suit you, whether you're following a video or choosing your own pace.",
         "button_label": "Join Waitlist",
@@ -249,7 +249,7 @@
       "settings": {
         "eyebrow_text": "Your videos. Your scripts.",
         "number": "50,000+",
-        "text": "Videos ready to sync. Or bring your own 2D and VR collection: a matching script tells Melody how to move in time with the video.",
+        "text": "Videos ready to sync. Bring your collection to Melody too. Play compatible 2D and VR videos with their matching scripts. A script tells Melody how to move in time with the video.",
         "eyebrow_color": "#74799b",
         "text_color": "#74799b",
         "eyebrow_size": 18,
@@ -281,7 +281,7 @@
       "name": "S-App Download",
       "settings": {
         "heading": "Enjoy Melody with Haptics Connect.",
-        "text": "Haptics Connect brings Melody's controls to iPhone and Android. Watch videos with scripts on your phone, computer or VR headset, or on a bigger screen through AirPlay or Chromecast.",
+        "text": "Haptics Connect brings Melody's controls to iPhone and Android. Watch videos playing with scripts on any device, including smartphones, desktops, VR headsets and bigger-screen TVs through Apple AirPlay or Google Chromecast.",
         "image": "shopify://shop_images/Frame_2147238448_1a420532-45ed-475b-bb4d-1e5697ea81d9.png",
         "app_store_badge": "shopify://shop_images/download-on-the-app-store-apple-logo-png-transparent_1_1b7157e9-3e46-4afb-bc5d-9f5213308211.png",
         "app_store_link": "https://apps.apple.com/us/app/haptics-connect-2-0/id6748214785",
@@ -302,7 +302,7 @@
       "type": "custom-liquid",
       "name": "Connect, release, FAQ",
       "settings": {
-        "custom_liquid": "<style>.ms{padding:0 0 90px;color:#fff}.ms .page-width{padding:0 10px}.ms h2{margin:0 0 16px;font-size:3.2rem;line-height:1.2;font-weight:400;text-align:center;color:#fff}.ms p{margin:0;font-size:1.6rem;line-height:1.5;color:#a3a9cc}.ms__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:36px}.ms__card,.ms__release{border-radius:30px;background:#131320;padding:40px 30px}.ms__card h3{margin:0 0 12px;font-size:2.4rem;line-height:1.2;font-weight:400;color:#fff}.ms .ms__note{margin-top:20px;font-size:1.4rem;text-align:center}.ms__release{margin:90px 0;padding:60px 30px;text-align:center}.ms__release p{max-width:640px;margin:0 auto 12px}.ms__btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin:20px 0;padding:0 32px;border-radius:27px;background:#5a6eff;color:#fff;font-size:1.7rem;text-decoration:none}.ms__btn:hover{background:#6b7dff}.ms__release a:not(.ms__btn){color:#fff}.ms__faq{max-width:820px;margin:36px auto 0;border-bottom:1px solid #2a2c3f}.ms__faq details{border-top:1px solid #2a2c3f}.ms__faq summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:1.8rem;line-height:1.3;cursor:pointer;list-style:none}.ms__faq summary::-webkit-details-marker{display:none}.ms__faq summary::after{content:'+';color:#a3a9cc}.ms__faq details[open] summary::after{content:'–'}.ms__faq details p{padding:0 30px 22px 0}@media(max-width:989px){.ms__grid{grid-template-columns:1fr 1fr}}@media(max-width:749px){.ms{padding-bottom:60px}.ms h2{font-size:2.6rem}.ms__grid{grid-template-columns:1fr;gap:12px;margin-top:24px}.ms__card{padding:28px 24px}.ms__card h3{font-size:2rem}.ms__release{margin:60px 0;padding:40px 20px}} </style><div class='ms'><div class='page-width'><h2>More ways to connect</h2><div class='ms__grid'><div class='ms__card'><h3>Live cams</h3><p>Connect through Control My Sex Toy and supported live-cam services.</p></div><div class='ms__card'><h3>Virtual girlfriend</h3><p>Use supported virtual girlfriend integrations with connected device control.</p></div><div class='ms__card'><h3>Your own pace</h3><p>Choose your settings in Haptics Connect and stay in control of the session.</p></div><div class='ms__card'><h3>Stamina practice</h3><p>Slow down, change the range and take breaks when you choose.</p></div></div><p class='ms__note'>Availability depends on the service and setup. Partner services may require separate accounts or subscriptions.</p><div class='ms__release'><h2>Get Melody in the first release</h2><p>Our first production batch is limited to 700 Melody devices, scheduled to ship by March 31, 2027. The second batch goes into production in April and is expected to become available in July.</p><a class='ms__btn' href='/products/melody'>Pre-order Melody – {{ all_products['melody'].price | money_without_trailing_zeros }}</a><p>Full payment is collected when you pre-order. Cancel for a full refund any time before shipping preparation begins. <a href='/policies/refund-policy'>Cancellation details</a></p></div><h2>A few things to know</h2><div class='ms__faq'><details><summary>When will my Melody ship?</summary><p>First-batch orders are scheduled to ship by March 31, 2027. This is the shipping date, not the delivery date. Transit time depends on your destination.</p></details><details><summary>Does Melody work with funscripts?</summary><p>Yes. Use matching funscripts with compatible videos through supported players and integrations.</p></details><details><summary>Can I generate scripts for my own videos?</summary><p>Yes. Our separate paid AI scripting service generates scripts for supported 2D and VR video uploads.</p></details><details><summary>Does it work with iPhone and Android?</summary><p>Yes, through Haptics Connect. Supported playback can also be cast to compatible TVs using AirPlay or Chromecast.</p></details><details><summary>Are all connected services included in the price?</summary><p>AI script generation is charged separately. Content platforms, live-cam services and virtual girlfriend integrations may have their own charges or subscriptions.</p></details><details><summary>Can I cancel my pre-order?</summary><p>Yes, for a full refund before shipping preparation begins. See the <a href='/policies/refund-policy'>refund policy</a>.</p></details></div></div></div>",
+        "custom_liquid": "<style>.ms{padding:0 0 90px;color:#fff}.ms .page-width{padding:0 10px}.ms h2{margin:0 0 16px;font-size:3.2rem;line-height:1.2;font-weight:400;text-align:center;color:#fff}.ms p{margin:0;font-size:1.6rem;line-height:1.5;color:#a3a9cc}.ms__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:36px}.ms__card,.ms__release{border-radius:30px;background:#131320;padding:40px 30px}.ms__card h3{margin:0 0 12px;font-size:2.4rem;line-height:1.2;font-weight:400;color:#fff}.ms .ms__note{margin-top:20px;font-size:1.4rem;text-align:center}.ms__release{margin:90px 0;padding:60px 30px;text-align:center}.ms__release p{max-width:640px;margin:0 auto 12px}.ms__btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin:20px 0;padding:0 32px;border-radius:27px;background:#5a6eff;color:#fff;font-size:1.7rem;text-decoration:none}.ms__btn:hover{background:#6b7dff}.ms__release a:not(.ms__btn){color:#fff}.ms__faq{max-width:820px;margin:36px auto 0;border-bottom:1px solid #2a2c3f}.ms__faq details{border-top:1px solid #2a2c3f}.ms__faq summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:1.8rem;line-height:1.3;cursor:pointer;list-style:none}.ms__faq summary::-webkit-details-marker{display:none}.ms__faq summary::after{content:'+';color:#a3a9cc}.ms__faq details[open] summary::after{content:'–'}.ms__faq details p{padding:0 30px 22px 0}@media(max-width:989px){.ms__grid{grid-template-columns:1fr}}@media(max-width:749px){.ms{padding-bottom:60px}.ms h2{font-size:2.6rem}.ms__grid{grid-template-columns:1fr;gap:12px;margin-top:24px}.ms__card{padding:28px 24px}.ms__card h3{font-size:2rem}.ms__release{margin:60px 0;padding:40px 20px}} </style><div class='ms'><div class='page-width'><h2>More ways to connect</h2><div class='ms__grid'><div class='ms__card'><h3>Live-cam interaction</h3><p>Connect through Control My Sex Toy and supported live-cam services.</p></div><div class='ms__card'><h3>Virtual girlfriend experiences</h3><p>Use supported virtual girlfriend integrations with connected device control.</p></div><div class='ms__card'><h3>Your own pace</h3><p>Choose your settings in Haptics Connect and stay in control of the session.</p></div></div><p class='ms__note'>Availability depends on the service and setup. Partner services may require separate accounts or subscriptions.</p><div style='max-width:640px;margin:90px auto 0;text-align:center'><h2>Make time for stamina practice</h2><p>Adjust the pace and motion range for your own pacing and control practice. Slow down, change settings and take breaks when you choose.</p><p style='margin-top:12px'>Melody gives you consistent, adjustable motion to build your sessions around.</p></div><div class='ms__release'><h2>700 devices in the first batch</h2><p>Our first production batch is limited to 700 Melody devices, scheduled to ship by March 31, 2027.</p><p>The second batch goes into production in April and is expected to become available in July.</p><p>Pre-order from the first batch for the earlier shipping window.</p><a class='ms__btn' href='/products/melody'>Pre-order Melody – {{ all_products['melody'].price | money_without_trailing_zeros }}</a><p>Full payment is collected when you pre-order. You can cancel for a full refund before shipping preparation begins.</p><p><a href='/policies/refund-policy'>Shipping and cancellation details</a></p></div><h2>A few things to know</h2><div class='ms__faq'><details><summary>When will my Melody ship?</summary><p>First-batch orders are scheduled to ship by March 31, 2027. This is the shipping date, rather than the delivery date. Transit time depends on your destination.</p></details><details><summary>Does Melody work with funscripts?</summary><p>Yes. Use matching funscripts with compatible videos through supported players and integrations.</p></details><details><summary>Can I generate scripts for my own videos?</summary><p>Yes. Our separate paid AI scripting service generates scripts for supported 2D and VR video uploads.</p></details><details><summary>Does it work with iPhone and Android?</summary><p>Yes, through Haptics Connect. Supported playback can also be cast to compatible TVs using AirPlay or Chromecast.</p></details><details><summary>Are all connected services included in the device price?</summary><p>AI script generation is charged separately. Content platforms, live-cam services and virtual girlfriend integrations may have their own charges or subscriptions.</p></details><details><summary>Can I cancel my pre-order?</summary><p>Yes, for a full refund before shipping preparation begins. See the <a href='/policies/refund-policy'>cancellation policy</a> for details.</p></details></div><div class='ms__release' style='margin-bottom:0'><h2>Get Melody in the first release</h2><p>700 devices. Scheduled to ship by March 31.</p><p>Choose quiet operation, precise control and more ways to use the content you enjoy.</p><a class='ms__btn' style='margin-bottom:0' href='/products/melody'>Pre-order Melody – {{ all_products['melody'].price | money_without_trailing_zeros }}</a></div></div></div>",
         "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 0
@@ -313,7 +313,7 @@
       "name": "S-Newsletter",
       "settings": {
 "eyebrow_text": "OUTSIDE THE US?",
-        "heading": "Be the first to know when Melody reaches your country.",
+        "heading": "Notify me when Melody is available in my country.",
         "email_placeholder": "Your e-mail",
 "button_label": "Notify me",
         "success_message": "Thanks for joining the list.",

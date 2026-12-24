@@ -79,7 +79,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
 <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id"><input type="hidden" name="properties[Pre-order]" value="Ships by March 31, 2027">
 <button type="submit" name="add" class="melody-preorder__btn"><span>Pre-order{% unless compact %} Melody &ndash; {{ variant.price | money_without_trailing_zeros }}{% endunless %}</span>{%- render 'loading-spinner' -%}</button>
 {%- endform -%}
-{%- if show_details -%}<a class="melody-preorder__details" href="{{ product.url }}">See details</a>{%- endif -%}
+{%- if show_details -%}<a class="melody-preorder__details" href="{{ product.url }}">Explore Melody</a>{%- endif -%}
 </div>
 {%- if show_details -%}<p class="melody-preorder__ship" data-melody-ship>Free US shipping for a limited time</p>{%- endif -%}
 {%- unless compact -%}<p class="melody-preorder__meta" data-melody-meta hidden><span data-melody-ship-label></span>. <button type="button" data-melody-country-open>Be the first to know</button></p>{%- endunless -%}
@@ -150,7 +150,7 @@ body.has-melody-sticky .footer { padding-bottom: 90px; }
     q('[data-soon]').hidden = us;
     q('[data-tags]').value = 'waitlist, coming-soon, country-' + (country || 'US');
     document.querySelectorAll('[data-melody-ship-label]').forEach(function (el) {
-      el.textContent = us ? '' : 'US only. ' + nameOf(country) + ' is coming soon';
+      el.textContent = us ? '' : 'Currently available for US delivery. ' + nameOf(country) + ' is coming soon';
     });
     document.querySelectorAll('[data-melody-meta]').forEach(function (el) { el.hidden = us; });
     document.querySelectorAll('[data-melody-ship]').forEach(function (el) { el.hidden = !us; });
