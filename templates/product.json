@@ -83,7 +83,7 @@
         "padding_bottom": 12
       }
     },
-"melody_features": {"type": "s-feature-cards", "blocks": {"card_1": {"type": "card", "settings": {"title": "Brushless motor", "text": "Smooth motion and quiet operation."}}, "card_2": {"type": "card", "settings": {"title": "1,000 steps", "text": "Adjust the pace to your preference."}}, "card_3": {"type": "card", "settings": {"title": "Up to 4.7 in / 12 cm of motion", "text": "Set the range that works for you."}}, "card_4": {"type": "card", "settings": {"title": "AI scripts", "text": "Have a video without a script? Generate one with our AI scripting service for 2D and VR videos, then play it with Melody. A separate paid service."}}}, "block_order": ["card_1", "card_2", "card_3", "card_4"], "settings": {"padding-top": 60, "padding-bottom": 90, "padding-top-mobile": 40, "padding-bottom-mobile": 50}},
+"melody_features": {"type": "s-feature-cards", "blocks": {"card_1": {"type": "card", "settings": {"title": "Brushless motor", "text": "Smooth motion and quiet operation."}}, "card_2": {"type": "card", "settings": {"title": "1,000 steps", "text": "Adjust the pace to your preference."}}, "card_3": {"type": "card", "settings": {"title": "Up to 4.7 in / 12 cm of motion", "text": "Set the range that works for you."}}, "card_4": {"type": "card", "settings": {"title": "AI scripts", "text": "Get scripts made for your own 2D and VR videos. Sold separately."}}}, "block_order": ["card_1", "card_2", "card_3", "card_4"], "settings": {"padding-top": 60, "padding-bottom": 90, "padding-top-mobile": 40, "padding-bottom-mobile": 50}},
     "related-products": {
       "type": "related-products",
       "settings": {
